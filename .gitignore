@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw datasets
+data/raw/
+*.zip
+*.xlsx
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Private records
+ai_usage/
