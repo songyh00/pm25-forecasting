@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "train_start": "2015-01-01",
+    "train_end": "2022-12-31",
+    "validation_start": "2023-01-01",
+    "validation_end": "2023-12-31",
+    "feature_set": "F3",
+    "lookback": 3,
+    "forward_fill_limit": 2,
+    "log_transform": "LOG0",
+    "scaler": "standard"
+  },
+  "stages": {
+    "E1": {"parameter": "train_start", "values": ["2015-01-01", "2017-01-01", "2019-01-01", "2020-01-01"]},
+    "E2": {"parameter": "lookback", "values": [1, 3, 7, 14]},
+    "E3": {"parameter": "feature_set", "values": ["F1", "F2", "F3", "F4", "F5"]},
+    "E4": {"parameter": "forward_fill_limit", "values": [0, 1, 2]},
+    "E5": {"parameter": "log_transform", "values": ["LOG0", "LOG1", "LOG2", "LOG3"]},
+    "E6": {"parameter": "scaler", "values": ["standard", "robust"]}
+  },
+  "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "max_features": 1.0,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "stability_seeds": [42, 43, 44],
+  "relative_tie": 0.01,
+  "e6_equivalence_atol": 0.00000001,
+  "e7_additional_limit": 3
+}
