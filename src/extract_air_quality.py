@@ -1,12 +1,22 @@
 from pathlib import Path
 from zipfile import ZipFile
 from openpyxl import load_workbook
+import argparse
 import csv
 
 ROOT = Path(__file__).resolve().parents[1]
 
-ZIP_PATH = ROOT / "data/raw/air_quality/2015.zip"
-OUTPUT_PATH = ROOT / "data/processed/air_quality_2015_hourly.csv"
+parser = argparse.ArgumentParser()
+parser.add_argument("--year", type=int, required=True)
+args = parser.parse_args()
+
+YEAR = args.year
+
+ZIP_PATH = ROOT / f"data/raw/air_quality/{YEAR}.zip"
+
+OUTPUT_PATH = (
+    ROOT / f"data/processed/air_quality_{YEAR}_hourly.csv"
+)
 
 STATION_CODE = "111121"
 

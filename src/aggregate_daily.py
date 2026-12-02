@@ -1,10 +1,22 @@
 from pathlib import Path
 import pandas as pd
+import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 
-YEAR = 2015
-MIN_VALID_HOURS = 18
+parser = argparse.ArgumentParser()
+
+parser.add_argument("--year", type=int, required=True)
+parser.add_argument("--min-hours", type=int, default=18)
+parser.add_argument("--end-date", type=str, default=None)
+
+args = parser.parse_args()
+
+YEAR = args.year
+MIN_VALID_HOURS = args.min_hours
+
+if not 1 <= MIN_VALID_HOURS <= 24:
+    parser.error("--min-hours must be between 1 and 24")
 
 INPUT_PATH = (
     ROOT / f"data/processed/air_quality_{YEAR}_hourly.csv"
@@ -44,7 +56,7 @@ df[POLLUTANTS] = df[POLLUTANTS].mask(
 
 all_dates = pd.date_range(
     start=f"{YEAR}-01-01",
-    end=f"{YEAR}-12-31",
+    end=args.end_date or f"{YEAR}-12-31",
     freq="D",
     name="date"
 )
