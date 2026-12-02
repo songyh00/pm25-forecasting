@@ -42,11 +42,19 @@ pm25-forecasting/
 
 `src/paths.py`는 소스 파일 위치를 기준으로 프로젝트 루트를 찾고 원본, 가공 데이터, 품질 검증 결과 경로를 제공합니다. 원본 대기질 ZIP 파일은 `data/raw/air_quality/`에, 기상 CSV 파일은 `data/raw/weather/`에 둡니다. 가공 CSV는 `data/processed/`에, 데이터 감사 및 분포 분석 결과는 `results/data_audit/`에 저장됩니다.
 
-`src/eda/`, `src/datasets/`, `src/models/`, `src/experiments/`, `src/evaluation/`은 이후 작업을 위한 패키지입니다. `configs/default.yaml`의 학습 기간, 입력 특성, lookback 값은 실험 설정 초안입니다.
+`configs/default.yaml`은 최종 공통 학습 데이터 구성 C19를 기록합니다. `configs/data_config_search.json`은 예비 실험 재현에 사용합니다.
 
 ## 실행 방법
 
 Windows와 macOS 모두 프로젝트 루트에서 `requirements.txt`의 의존성이 설치된 Python으로 실행합니다. 모듈을 실행하면 기존과 동일한 출력 경로에 결과를 저장하므로, 기존 결과를 보존해야 하는 재검증은 프로젝트와 필요한 입력을 복사한 별도 작업 공간에서 실행합니다.
+
+### 최종 공통 데이터셋 생성
+
+```bash
+python -m src.datasets.export_final_dataset
+```
+
+공유용 ZIP은 `data/final/PM25_Common_Training_Dataset_C19.zip`에 저장됩니다. 2024년 Test는 `data/final/heldout/`에 별도로 보관합니다.
 
 ### 기존 추출 데이터로 검증 및 분석
 

@@ -1,4 +1,4 @@
-"""Build calendar-aligned training and rolling one-step validation sequences."""
+"""Build calendar-aligned training and rolling one-step evaluation sequences."""
 
 from dataclasses import dataclass
 
@@ -60,6 +60,7 @@ class TrainingDataset:
     validation: SequenceData
     scaler: StandardScaler | RobustScaler
     scaler_fit_dates: pd.DatetimeIndex
+    test: SequenceData | None = None
 
 
 def load_daily_data(start: str, end: str, path=INPUT_PATH) -> pd.DataFrame:
@@ -92,15 +93,23 @@ def prepare_inputs(features: pd.DataFrame, limit: int) -> pd.DataFrame:
     return prepared
 
 
-def build_training_dataset(frame: pd.DataFrame, config: DataConfig) -> TrainingDataset:
+def build_training_dataset(
+    frame: pd.DataFrame, config: DataConfig, *, test_period: tuple[str, str] | None = None
+) -> TrainingDataset:
     train_start, train_end, val_start, val_end = map(pd.Timestamp, (
         config.train_start, config.train_end, config.validation_start, config.validation_end,
     ))
     if not train_start <= train_end < val_start <= val_end:
         raise ValueError("Train must precede Validation")
-    daily = frame.loc[train_start:val_end]
+    end = val_end
+    if test_period is not None:
+        test_start, test_end = map(pd.Timestamp, test_period)
+        if not val_end < test_start <= test_end:
+            raise ValueError("Validation must precede Test")
+        end = test_end
+    daily = frame.loc[train_start:end]
     dates = daily.index
-    if not dates.equals(pd.date_range(train_start, val_end, freq="D")):
+    if not dates.equals(pd.date_range(train_start, end, freq="D")):
         raise ValueError("The requested calendar must be ordered, continuous, and fully available")
     lookback = config.lookback
     if not isinstance(lookback, int) or not 1 <= lookback < len(dates):
@@ -189,7 +198,9 @@ def build_training_dataset(frame: pd.DataFrame, config: DataConfig) -> TrainingD
     train, validation = split(train_period), split(val_period)
     if len(train.target_dates.intersection(validation.target_dates)):
         raise ValueError("Train and Validation targets overlap")
-    return TrainingDataset(train, validation, scaler, fit_dates)
+    # Reuse the scaler fitted above on retained training input dates only.
+    test = split((target_dates >= test_start) & (target_dates <= test_end)) if test_period is not None else None
+    return TrainingDataset(train, validation, scaler, fit_dates, test=test)
 
 
 def main():

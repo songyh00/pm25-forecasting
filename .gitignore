@@ -244,6 +244,7 @@ ai_usage/
 
 # Generated datasets and results
 /data/processed/
+/data/final/
 /results/**
 !/results/**/
 !/results/**/.gitkeep

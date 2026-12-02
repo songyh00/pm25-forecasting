@@ -1,5 +1,6 @@
 data:
   path: data/processed/extended_daily.csv
+  configuration: C19
 
   train_start: "2015-01-01"
   train_end: "2022-12-31"
@@ -9,18 +10,28 @@ data:
 
   test_start: "2024-01-01"
   test_end: "2024-12-31"
+  additional_evaluation_start: "2025-01-01"
+  additional_evaluation_end: "2026-06-30"
 
-  lookback: 7
+  lookback: 3
   forecast_horizon: 1
   forward_fill_limit: 2
 
   scaler: standard
-  feature_set: base_plus_evening
+  feature_set: F2
+  log_transform: LOG1
+  log1p_features: [PM10]
+  feature_count: 21
+  flattened_dimension: 63
+  target: next_day_observed_daily_pm25
+  target_transform: none
+  split_by: target_date
 
 experiment:
   random_seed: 42
 
 evaluation:
+  protocol: rolling_one_step
   primary_metric: MAE
   metrics:
     - MAE
