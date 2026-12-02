@@ -241,3 +241,25 @@ data/raw/
 
 # Private records
 ai_usage/
+
+# Generated datasets and results
+/data/processed/
+/results/**
+!/results/**/
+!/results/**/.gitkeep
+/checkpoints/*
+!/checkpoints/.gitkeep
+
+# Local secrets and personal files
+.env.*
+!.env.example
+.aws/
+.ssh/
+secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+/private/
